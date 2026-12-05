@@ -875,6 +875,8 @@ a:hover { text-decoration: underline; text-decoration-thickness: 2px; text-under
 .ms-toast-success .ic { color: #6fcf97; }
 :root[data-bs-theme="dark"] .ms-toast-success .ic { color: #1f6b45; }
 .ms-toast-error { background: #b42318; color: #fff; }
+.ms-toast-bump { animation: msBump .25s ease; }
+@keyframes msBump { 40% { transform: scale(1.04); } }
 .ms-toast-container { padding: 1rem; padding-bottom: calc(1rem + env(safe-area-inset-bottom)); }
 
 .ms-fab {

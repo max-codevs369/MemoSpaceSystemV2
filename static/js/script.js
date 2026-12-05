@@ -36,19 +36,42 @@
     return { ok: response.ok, status: response.status, data };
   }
 
-  function toast(message, type = 'info') {
+  const TOAST_LIMIT = 3;
+  const TOAST_DELAY = 3500;
+
+  function toast(message, type = 'info', key = '') {
     const stack = $('#toastStack');
     if (!stack) return;
     const icon = { success: 'circle-check', error: 'circle-alert', info: 'info' }[type] || 'info';
-    const element = document.createElement('div');
-    element.className = `toast ms-toast ms-toast-${type}`;
-    element.setAttribute('role', 'status');
+    let element = key ? stack.querySelector(`[data-toast-key="${key}"]:not(.ms-toast-leaving)`) : null;
+    const fresh = !element;
+    if (fresh) {
+      element = document.createElement('div');
+      element.setAttribute('role', 'status');
+      element.setAttribute('aria-live', 'polite');
+      if (key) element.dataset.toastKey = key;
+      element.addEventListener('hide.bs.toast', () => element.classList.add('ms-toast-leaving'));
+      element.addEventListener('hidden.bs.toast', () => element.remove());
+    }
+    element.className = `toast ms-toast ms-toast-${type}${fresh ? '' : ' show'}`;
     element.innerHTML = `<div class="toast-body"><i data-lucide="${icon}"></i><span></span></div>`;
     element.querySelector('span').textContent = message;
-    stack.appendChild(element);
-    renderIcons();
-    element.addEventListener('hidden.bs.toast', () => element.remove());
-    new bootstrap.Toast(element, { delay: 3500 }).show();
+    renderIcons(element);
+    clearTimeout(element.msTimer);
+    if (fresh) {
+      stack.appendChild(element);
+      const live = Array.from(stack.querySelectorAll('.toast:not(.ms-toast-leaving)'));
+      live.slice(0, Math.max(0, live.length - TOAST_LIMIT)).forEach((old) => {
+        clearTimeout(old.msTimer);
+        bootstrap.Toast.getOrCreateInstance(old).hide();
+      });
+      bootstrap.Toast.getOrCreateInstance(element, { autohide: false }).show();
+    } else {
+      element.classList.remove('ms-toast-bump');
+      void element.offsetWidth;
+      element.classList.add('ms-toast-bump');
+    }
+    element.msTimer = setTimeout(() => bootstrap.Toast.getOrCreateInstance(element).hide(), TOAST_DELAY);
   }
 
   const storage = {
@@ -98,7 +121,8 @@
         const next = order[(order.indexOf(window.MemoTheme.get()) + 1) % order.length];
         window.MemoTheme.set(next);
         const labels = { system: 'mengikuti perangkat', light: 'terang', dark: 'gelap' };
-        toast(`Tampilan ${labels[next]}.`, 'info');
+        toast(`Tampilan ${labels[next]}.`, 'info', 'theme');
+        cycle.setAttribute('aria-label', `Ganti tampilan (sekarang ${labels[next]})`);
       });
     }
 
@@ -170,7 +194,7 @@
         button.classList.remove('pop');
         void button.offsetWidth;
         button.classList.add('pop');
-        toast(data.is_favorite ? 'Ditambahkan ke favorit.' : 'Dihapus dari favorit.', 'success');
+        toast(data.is_favorite ? 'Ditambahkan ke favorit.' : 'Dihapus dari favorit.', 'success', 'favorite');
         const favoriteFilter = $('#favToggle');
         if (favoriteFilter && favoriteFilter.checked && window.__msRefresh) window.__msRefresh();
       } catch (error) {

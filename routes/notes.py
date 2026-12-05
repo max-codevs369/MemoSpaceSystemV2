@@ -30,7 +30,7 @@ def index(user):
     )
     if request.headers.get("X-Requested-With") == "fetch":
         return render_template("_notes_results.html", **ctx)
-    return render_template("index.html", today=fmt_full_today(), **ctx)
+    return render_template("index.html", today=fmt_full_today(), stats=ns.note_stats(user), **ctx)
 
 
 @bp.route("/notes/new", methods=["GET", "POST"])

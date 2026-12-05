@@ -1,7 +1,7 @@
 {% extends "base.html" %}
 {% block title %}{{ note.title }}{% endblock %}
 {% block content %}
-<article class="ms-narrow">
+<article class="ms-narrow ms-hue-{{ (note.category.id % 6 + 1) if note.category else 0 }}">
   <a href="{{ url_for('notes.index') }}" class="ms-back"><i data-lucide="arrow-left"></i> Kembali</a>
 
   <header class="ms-detail-head">

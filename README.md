@@ -3,7 +3,9 @@
 Sistem pengelolaan catatan pribadi berbasis web — tanpa login, tanpa password, tanpa registrasi.
 Setiap pengguna mendapat ruang catatan anonim sendiri (UUID + token sesi acak di cookie HttpOnly).
 
-**Stack:** Python · Flask · Flask-SQLAlchemy · Flask-WTF (CSRF) · MySQL · Bootstrap 5 · Jinja2 · Lucide Icons
+**Stack:** Python · Flask · Flask-SQLAlchemy · Flask-WTF (CSRF) · PostgreSQL / MySQL · Bootstrap 5 · Jinja2 · Lucide Icons
+
+**Live:** https://memospace.mibersduoanam.my.id
 
 ## Instalasi (lokal)
 
@@ -26,8 +28,19 @@ python app.py                        # buka http://127.0.0.1:5000
 > `SECRET_KEY` **wajib** diisi dan harus tetap sama. Jika berubah, cookie sesi lama tidak valid lagi
 > dan pengguna harus memakai kode pemulihan.
 
-Produksi: set `APP_ENV=production` (mengaktifkan cookie `Secure` — gunakan HTTPS), lalu jalankan
-`gunicorn wsgi:app` di belakang reverse proxy (Nginx/Caddy).
+## Produksi (VPS)
+
+Aplikasi berjalan di VPS sebagai service systemd `memospace` (Gunicorn, 1 worker 4 thread, port 8095)
+di belakang Nginx + HTTPS Let's Encrypt, dengan PostgreSQL lokal di server.
+
+- `deploy/memospace.service` — unit systemd (kode di `/opt/memospace/app`, env di `/opt/memospace/.env`)
+- `deploy/nginx.conf` — reverse proxy + file statis langsung dari Nginx
+- `deploy/update.sh` — `git pull`, pasang dependensi, restart, cek kesehatan
+
+`.env` produksi berisi `SECRET_KEY`, `DATABASE_URL=postgresql+psycopg2://...`, `APP_ENV=production`, `PROXY_HOPS=1`.
+
+`tools/copy_db.py` menyalin semua data dari database lain (`SOURCE_DATABASE_URL`, `SOURCE_SSL=true` untuk MySQL ber-TLS)
+ke database di `DATABASE_URL`; menolak jalan bila database tujuan sudah berisi pengguna.
 
 ## Menjalankan tes
 

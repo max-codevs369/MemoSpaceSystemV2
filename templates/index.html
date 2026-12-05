@@ -5,10 +5,19 @@
 {% set hour = now.hour %}
 {% set salam = 'Selamat pagi' if hour < 11 else ('Selamat siang' if hour < 15 else ('Selamat sore' if hour < 18 else 'Selamat malam')) %}
 
+{% set icon = 'sunrise' if hour < 11 else ('sun' if hour < 15 else ('sunset' if hour < 18 else 'moon-star')) %}
 <section class="ms-hero">
-  <p class="ms-eyebrow"><i data-lucide="calendar-days"></i> {{ today }}</p>
-  <h1 class="ms-title">{{ salam }}, {{ current_user.name }}</h1>
-  <p class="ms-subtitle">Semua ide dan ceritamu tersimpan rapi di sini.</p>
+  <div class="ms-hero-text">
+    <p class="ms-eyebrow"><i data-lucide="calendar-days"></i> {{ today }}</p>
+    <h1 class="ms-title"><i data-lucide="{{ icon }}" class="ms-hero-icon"></i> {{ salam }}, <span class="ms-gradient-text">{{ current_user.name }}</span></h1>
+    <p class="ms-subtitle">Semua ide dan ceritamu tersimpan rapi di sini.</p>
+  </div>
+  <ul class="ms-stats" aria-label="Ringkasan catatan">
+    <li class="ms-stat ms-stat-1"><i data-lucide="notebook-text"></i><strong>{{ stats.total }}</strong><span>Catatan</span></li>
+    <li class="ms-stat ms-stat-2"><i data-lucide="star"></i><strong>{{ stats.favorites }}</strong><span>Favorit</span></li>
+    <li class="ms-stat ms-stat-3"><i data-lucide="flame"></i><strong>{{ stats.week }}</strong><span>Minggu ini</span></li>
+    <li class="ms-stat ms-stat-4"><i data-lucide="tags"></i><strong>{{ stats.categories }}</strong><span>Kategori</span></li>
+  </ul>
 </section>
 
 <form id="filterForm" method="get" action="{{ url_for('notes.index') }}" autocomplete="off">
@@ -29,7 +38,7 @@
     <div class="ms-chips" role="group" aria-label="Kategori">
       <a class="ms-chip {{ 'active' if not f.category_id }}" href="#" data-category="">Semua</a>
       {% for c in categories %}
-        <a class="ms-chip {{ 'active' if f.category_id == c.id }}" href="#" data-category="{{ c.id }}">{{ c.name }}</a>
+        <a class="ms-chip ms-hue-{{ c.id % 6 + 1 }} {{ 'active' if f.category_id == c.id }}" href="#" data-category="{{ c.id }}"><span class="ms-dot" aria-hidden="true"></span>{{ c.name }}</a>
       {% endfor %}
       <button type="button" class="ms-chip ms-chip-add" data-bs-toggle="modal" data-bs-target="#categoryModal">
         <i data-lucide="tag"></i> Kelola
@@ -121,7 +130,7 @@
           <ul class="ms-cat-list">
             {% for c in categories %}
               <li>
-                <span><i data-lucide="tag"></i> {{ c.name }}</span>
+                <span class="ms-hue-{{ c.id % 6 + 1 }}"><span class="ms-dot" aria-hidden="true"></span> {{ c.name }}</span>
                 <form method="post" action="{{ url_for('categories.delete', category_id=c.id) }}" data-confirm="Hapus kategori “{{ c.name }}”? Catatan di dalamnya tetap aman.">
                   <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
                   <button class="ms-icon-btn ms-icon-btn-danger" type="submit" aria-label="Hapus kategori {{ c.name }}"><i data-lucide="x"></i></button>

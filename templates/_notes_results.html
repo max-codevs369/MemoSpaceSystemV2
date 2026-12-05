@@ -26,7 +26,7 @@
 {% else %}
   <div class="ms-grid">
     {% for n in notes %}
-      <article class="ms-card">
+      <article class="ms-card ms-hue-{{ (n.category.id % 6 + 1) if n.category else 0 }}{{ ' is-fav' if n.is_favorite }}" style="--i: {{ loop.index0 }}">
         <div class="ms-card-top">
           {% if n.category %}<span class="ms-tag">{{ n.category.name }}</span>{% else %}<span></span>{% endif %}
           <button type="button" class="ms-fav {{ 'active' if n.is_favorite }}"

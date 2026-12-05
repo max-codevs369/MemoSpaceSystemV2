@@ -1,11 +1,11 @@
 from datetime import datetime, timedelta
 
 from flask import abort, current_app
-from sqlalchemy import case, func, or_, select
+from sqlalchemy import Time, case, cast, func, or_, select
 
 from extensions import db
 from models import Category, Note
-from utils import now_local
+from utils import now_local, today_local
 
 
 def get_owned_note(user, note_id: int, include_deleted: bool = False) -> Note:
@@ -182,7 +182,7 @@ def build_query(user, f, trashed: bool = False):
             )
 
     if f.time_from or f.time_to:
-        tcol = func.time(Note.created_at)
+        tcol = _time_of(Note.created_at)
         lo = f"{f.time_from}:00" if f.time_from else "00:00:00"
         hi = f"{f.time_to}:59" if f.time_to else "23:59:59"
         if lo <= hi:
@@ -210,6 +210,25 @@ def build_query(user, f, trashed: bool = False):
         else:
             stmt = stmt.order_by(Note.created_at.desc(), Note.id.desc())
     return stmt
+
+
+def _time_of(column):
+    if db.session.get_bind().dialect.name == "sqlite":
+        return func.time(column)
+    return cast(column, Time)
+
+
+def note_stats(user) -> dict:
+    week_start = datetime.combine(today_local() - timedelta(days=today_local().weekday()), datetime.min.time())
+    row = db.session.execute(
+        select(
+            func.count(Note.id),
+            func.count(case((Note.is_favorite.is_(True), 1))),
+            func.count(case((Note.created_at >= week_start, 1))),
+        ).where(Note.user_id == user.id, Note.deleted_at.is_(None))
+    ).one()
+    categories = db.session.scalar(select(func.count(Category.id)).where(Category.user_id == user.id)) or 0
+    return {"total": row[0] or 0, "favorites": row[1] or 0, "week": row[2] or 0, "categories": categories}
 
 
 def count_notes(user) -> int:

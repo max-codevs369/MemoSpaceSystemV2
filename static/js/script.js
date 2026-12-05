@@ -151,6 +151,8 @@
         const { ok, data } = await postJSON(button.getAttribute('data-fav-url'));
         if (!ok) throw new Error(data.error || 'Gagal memperbarui favorit.');
         button.classList.toggle('active', data.is_favorite);
+        const card = button.closest('.ms-card');
+        if (card) card.classList.toggle('is-fav', data.is_favorite);
         button.setAttribute('aria-pressed', data.is_favorite ? 'true' : 'false');
         button.classList.remove('pop');
         void button.offsetWidth;

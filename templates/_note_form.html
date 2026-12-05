@@ -13,7 +13,7 @@
     </div>
 
     <div class="mb-3 d-flex flex-wrap gap-2 align-items-center">
-      <label for="noteCategory" class="small text-muted mb-0"><i data-lucide="tag"></i> Kategori</label>
+      <label for="noteCategory" class="small text-muted mb-0">{{ icon('tag') }} Kategori</label>
       <select name="category_id" id="noteCategory" class="form-select ms-select {{ 'is-invalid' if errors.category_id }}">
         <option value="">Tanpa kategori</option>
         {% for c in categories %}
@@ -30,7 +30,7 @@
 
     <div class="ms-editor-foot">
       <span class="ms-save-status" id="saveStatus" aria-live="polite">
-        {% if autosave_url %}<i data-lucide="cloud"></i> Autosave aktif{% endif %}
+        {% if autosave_url %}{{ icon('cloud') }} Autosave aktif{% endif %}
       </span>
       <span class="text-muted small"><span id="charCount">0</span> karakter</span>
     </div>
@@ -38,6 +38,6 @@
 
   <div class="ms-form-actions">
     <a href="{{ cancel_url }}" class="btn btn-ms-ghost" id="cancelBtn">Batal</a>
-    <button type="submit" class="btn btn-ms" id="saveBtn"><i data-lucide="check"></i> {{ submit_label }}</button>
+    <button type="submit" class="btn btn-ms" id="saveBtn">{{ icon('check') }} {{ submit_label }}</button>
   </div>
 </form>

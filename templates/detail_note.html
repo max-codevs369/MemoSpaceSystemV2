@@ -2,7 +2,7 @@
 {% block title %}{{ note.title }}{% endblock %}
 {% block content %}
 <article class="ms-narrow ms-hue-{{ (note.category.id % 6 + 1) if note.category else 0 }}">
-  <a href="{{ url_for('notes.index') }}" class="ms-back"><i data-lucide="arrow-left"></i> Kembali</a>
+  <a href="{{ url_for('notes.index') }}" class="ms-back">{{ icon('arrow-left') }} Kembali</a>
 
   <header class="ms-detail-head">
     <div class="ms-detail-top">
@@ -10,29 +10,29 @@
       <button type="button" class="ms-fav ms-fav-lg {{ 'active' if note.is_favorite }}"
               data-fav-url="{{ url_for('notes.favorite', note_id=note.id) }}"
               aria-pressed="{{ 'true' if note.is_favorite else 'false' }}" aria-label="Tandai favorit">
-        <i data-lucide="star"></i>
+        {{ icon('star') }}
       </button>
     </div>
     {% if note.category %}<span class="ms-tag">{{ note.category.name }}</span>{% endif %}
 
     <dl class="ms-detail-meta">
-      <div><dt><i data-lucide="calendar-plus"></i> Dibuat</dt><dd>{{ note.created_at|tgl }} · {{ note.created_at|jam }}</dd></div>
-      <div><dt><i data-lucide="calendar-check"></i> Terakhir diedit</dt><dd>{{ note.updated_at|tgl }} · {{ note.updated_at|jam }}</dd></div>
+      <div><dt>{{ icon('calendar-plus') }} Dibuat</dt><dd>{{ note.created_at|tgl }} · {{ note.created_at|jam }}</dd></div>
+      <div><dt>{{ icon('calendar-check') }} Terakhir diedit</dt><dd>{{ note.updated_at|tgl }} · {{ note.updated_at|jam }}</dd></div>
     </dl>
 
     <div class="ms-detail-actions">
-      <a href="{{ url_for('notes.edit', note_id=note.id) }}" class="btn btn-ms"><i data-lucide="pencil"></i> Edit</a>
+      <a href="{{ url_for('notes.edit', note_id=note.id) }}" class="btn btn-ms">{{ icon('pencil') }} Edit</a>
       <div class="dropdown">
-        <button class="btn btn-ms-ghost" data-bs-toggle="dropdown" aria-expanded="false"><i data-lucide="download"></i> Ekspor</button>
+        <button class="btn btn-ms-ghost" data-bs-toggle="dropdown" aria-expanded="false">{{ icon('download') }} Ekspor</button>
         <ul class="dropdown-menu ms-menu">
-          <li><a class="dropdown-item" href="{{ url_for('notes.export_one', note_id=note.id, fmt='pdf') }}"><i data-lucide="file-text"></i> PDF</a></li>
-          <li><a class="dropdown-item" href="{{ url_for('notes.export_one', note_id=note.id, fmt='txt') }}"><i data-lucide="file-type"></i> Teks (.txt)</a></li>
-          <li><a class="dropdown-item" href="{{ url_for('notes.export_one', note_id=note.id, fmt='md') }}"><i data-lucide="hash"></i> Markdown (.md)</a></li>
+          <li><a class="dropdown-item" href="{{ url_for('notes.export_one', note_id=note.id, fmt='pdf') }}">{{ icon('file-text') }} PDF</a></li>
+          <li><a class="dropdown-item" href="{{ url_for('notes.export_one', note_id=note.id, fmt='txt') }}">{{ icon('file-type') }} Teks (.txt)</a></li>
+          <li><a class="dropdown-item" href="{{ url_for('notes.export_one', note_id=note.id, fmt='md') }}">{{ icon('hash') }} Markdown (.md)</a></li>
         </ul>
       </div>
       <button type="button" class="btn btn-ms-ghost ms-danger-text"
               data-delete-url="{{ url_for('notes.delete', note_id=note.id) }}" data-delete-title="{{ note.title }}">
-        <i data-lucide="trash-2"></i> Hapus
+        {{ icon('trash-2') }} Hapus
       </button>
     </div>
   </header>

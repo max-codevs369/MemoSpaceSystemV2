@@ -6,16 +6,16 @@
 
 {% block content %}
 <div class="ms-floaters" aria-hidden="true">
-  <div class="ms-floater f1"><b></b><i></i><i></i><i></i></div>
-  <div class="ms-floater f2"><b></b><i></i><i></i></div>
-  <div class="ms-floater f3"><b></b><i></i><i></i><i></i></div>
-  <div class="ms-floater f4"><b></b><i></i><i></i></div>
+  <div class="ms-floater f1">ide brilian jam 2 pagi</div>
+  <div class="ms-floater f2">beli kopi + roti</div>
+  <div class="ms-floater f3">deadline jumat!!</div>
+  <div class="ms-floater f4">jangan lupa senyum :)</div>
 </div>
-<div class="ms-brand-top"><span class="ms-logo-mark"><i data-lucide="notebook-pen"></i></span> MemoSpace</div>
+<div class="ms-brand-top"><span class="ms-logo-mark">{{ icon('notebook-pen') }}</span> MemoSpace</div>
 <button type="button" class="ms-icon-btn ms-theme-corner ms-theme-cycle" data-theme-cycle aria-label="Ganti tampilan">
-  <span data-pref="light"><i data-lucide="sun"></i></span>
-  <span data-pref="dark"><i data-lucide="moon"></i></span>
-  <span data-pref="system"><i data-lucide="monitor"></i></span>
+  <span data-pref="light">{{ icon('sun') }}</span>
+  <span data-pref="dark">{{ icon('moon') }}</span>
+  <span data-pref="system">{{ icon('monitor') }}</span>
 </button>
 
 <div id="onboarding" data-complete-url="{{ url_for('onboarding.complete') }}"
@@ -23,7 +23,7 @@
 
   <section class="ms-frame" data-frame="1" role="dialog" aria-modal="true" aria-labelledby="f1Title">
     <div class="ms-steps" aria-hidden="true"><i class="on"></i><i></i><i></i></div>
-    <div class="ms-icon-bubble"><i data-lucide="user-round"></i></div>
+    <div class="ms-icon-bubble">{{ icon('user-round') }}</div>
     <h1 class="ms-frame-title" id="f1Title">Siapa nama kamu?</h1>
     <p class="text-muted">Kami ingin menyapamu dengan benar. Tidak perlu email atau password.</p>
     <div class="text-start mb-3">
@@ -31,13 +31,13 @@
       <input type="text" id="obName" class="form-control ms-input ms-input-lg" maxlength="100" placeholder="Nama panggilanmu" autocomplete="given-name" enterkeyhint="next">
       <div class="ms-field-error" id="obNameError" role="alert"></div>
     </div>
-    <button type="button" class="btn btn-ms btn-ms-lg w-100" id="obNext1">Next <i data-lucide="arrow-right"></i></button>
+    <button type="button" class="btn btn-ms btn-ms-lg w-100" id="obNext1">Next {{ icon('arrow-right') }}</button>
     <button type="button" class="ms-link ms-link-muted mt-3" id="obOpenRecover">Sudah punya kode pemulihan?</button>
   </section>
 
   <section class="ms-frame" data-frame="2" role="dialog" aria-modal="true" aria-labelledby="f2Title" hidden>
     <div class="ms-steps" aria-hidden="true"><i class="on"></i><i class="on"></i><i></i></div>
-    <div class="ms-icon-bubble"><i data-lucide="calendar-heart"></i></div>
+    <div class="ms-icon-bubble">{{ icon('calendar-heart') }}</div>
     <h1 class="ms-frame-title" id="f2Title">Kapan kamu lahir?</h1>
     <p class="text-muted">Opsional, hanya untuk melengkapi profilmu. Kamu boleh melewatinya.</p>
     <div class="text-start mb-3">
@@ -46,7 +46,7 @@
       <div class="ms-field-error" id="obBirthError" role="alert"></div>
     </div>
     <div class="d-flex gap-2">
-      <button type="button" class="btn btn-ms-ghost btn-ms-lg" id="obBack2" aria-label="Kembali"><i data-lucide="arrow-left"></i> Back</button>
+      <button type="button" class="btn btn-ms-ghost btn-ms-lg" id="obBack2" aria-label="Kembali">{{ icon('arrow-left') }} Back</button>
       <button type="button" class="btn btn-ms-ghost btn-ms-lg flex-fill" id="obSkip">Lewati</button>
       <button type="button" class="btn btn-ms btn-ms-lg flex-fill" id="obNext2">Next</button>
     </div>
@@ -54,7 +54,7 @@
   </section>
 
   <section class="ms-frame" data-frame="recover" role="dialog" aria-modal="true" aria-labelledby="frTitle" hidden>
-    <div class="ms-icon-bubble"><i data-lucide="key-round"></i></div>
+    <div class="ms-icon-bubble">{{ icon('key-round') }}</div>
     <h1 class="ms-frame-title" id="frTitle">Pulihkan ruang catatanmu</h1>
     <p class="text-muted">Masukkan kode pemulihan 16 karakter yang kamu simpan saat pertama kali bergabung.</p>
     <div class="text-start mb-3">
@@ -63,7 +63,7 @@
       <div class="ms-field-error" id="obCodeError" role="alert"></div>
     </div>
     <div class="d-flex gap-2">
-      <button type="button" class="btn btn-ms-ghost btn-ms-lg" id="obBackRecover" aria-label="Kembali"><i data-lucide="arrow-left"></i> Back</button>
+      <button type="button" class="btn btn-ms-ghost btn-ms-lg" id="obBackRecover" aria-label="Kembali">{{ icon('arrow-left') }} Back</button>
       <button type="button" class="btn btn-ms btn-ms-lg flex-fill" id="obRecover">Pulihkan</button>
     </div>
   </section>

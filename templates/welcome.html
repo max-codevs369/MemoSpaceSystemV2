@@ -6,23 +6,23 @@
 
 {% block content %}
 <div class="ms-floaters" aria-hidden="true">
-  <div class="ms-floater f1"><b></b><i></i><i></i><i></i></div>
-  <div class="ms-floater f2"><b></b><i></i><i></i></div>
-  <div class="ms-floater f3"><b></b><i></i><i></i><i></i></div>
-  <div class="ms-floater f4"><b></b><i></i><i></i></div>
+  <div class="ms-floater f1">ide brilian jam 2 pagi</div>
+  <div class="ms-floater f2">beli kopi + roti</div>
+  <div class="ms-floater f3">deadline jumat!!</div>
+  <div class="ms-floater f4">jangan lupa senyum :)</div>
 </div>
 <section class="ms-frame ms-frame-in" role="dialog" aria-modal="true" aria-labelledby="wTitle">
   <div class="ms-steps" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i></div>
-  <div class="ms-icon-bubble ms-icon-success"><i data-lucide="party-popper"></i></div>
+  <div class="ms-icon-bubble ms-icon-success">{{ icon('party-popper') }}</div>
   <h1 class="ms-frame-title" id="wTitle">Selamat Datang di MemoSpace!</h1>
   <p class="text-muted">Senang bertemu denganmu, <strong class="text-body">{{ current_user.name }}</strong>. Sekarang semua ide, cerita, dan catatanmu memiliki tempat tersendiri.</p>
 
   {% if recovery_code %}
     <div class="ms-recovery">
-      <div class="small fw-semibold mb-2"><i data-lucide="key-round"></i> Kode pemulihanmu</div>
+      <div class="small fw-semibold mb-2">{{ icon('key-round') }} Kode pemulihanmu</div>
       <div class="ms-code-box">
         <code id="recoveryCode">{{ recovery_code }}</code>
-        <button type="button" class="btn btn-ms-ghost btn-sm" data-copy="#recoveryCode"><i data-lucide="copy"></i> Salin</button>
+        <button type="button" class="btn btn-ms-ghost btn-sm" data-copy="#recoveryCode">{{ icon('copy') }} Salin</button>
       </div>
       <p class="small text-muted mb-0 mt-2">Simpan kode ini. Jika data browser terhapus atau kamu pindah perangkat, kode ini satu-satunya cara membuka kembali catatanmu. Kode hanya ditampilkan sekali (bisa dibuat ulang di Profil).</p>
     </div>

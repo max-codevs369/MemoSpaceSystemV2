@@ -1,5 +1,10 @@
 import click
-from flask import Flask, jsonify, render_template, request
+import hashlib
+import os
+from functools import lru_cache
+
+from flask import Flask, jsonify, render_template, request, url_for
+from markupsafe import Markup, escape
 from flask_wtf.csrf import CSRFError
 from sqlalchemy import text
 from sqlalchemy.engine import make_url
@@ -56,6 +61,28 @@ def _register_template_helpers(app):
     app.jinja_env.filters.update(
         tgl=fmt_date, tgl_pendek=fmt_date_short, jam=fmt_time, snippet=snippet
     )
+
+    @lru_cache(maxsize=64)
+    def _file_version(path, mtime):
+        with open(path, "rb") as handle:
+            return hashlib.sha1(handle.read()).hexdigest()[:10]
+
+    def asset(filename):
+        path = os.path.join(app.static_folder, filename)
+        try:
+            version = _file_version(path, os.path.getmtime(path))
+        except OSError:
+            version = "0"
+        return url_for("static", filename=filename, v=version)
+
+    def icon(name, cls=""):
+        classes = f"ic {cls}".strip()
+        return Markup(
+            f'<svg class="{escape(classes)}" aria-hidden="true" focusable="false">'
+            f'<use href="{asset("img/icons.svg")}#{escape(name)}"></use></svg>'
+        )
+
+    app.jinja_env.globals.update(asset=asset, icon=icon)
 
     @app.context_processor
     def inject_user():

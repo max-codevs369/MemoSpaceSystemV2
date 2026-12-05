@@ -4,7 +4,20 @@
   const $ = (selector, root = document) => root.querySelector(selector);
   const $$ = (selector, root = document) => Array.from(root.querySelectorAll(selector));
   const csrfToken = () => (document.querySelector('meta[name="csrf-token"]') || {}).content || '';
-  const renderIcons = () => { if (window.lucide) window.lucide.createIcons(); };
+  const spriteUrl = (document.querySelector('meta[name="icon-sprite"]') || {}).content || '';
+  const SVG_NS = 'http://www.w3.org/2000/svg';
+  const renderIcons = (root = document) => {
+    root.querySelectorAll('i[data-lucide]').forEach((element) => {
+      const svg = document.createElementNS(SVG_NS, 'svg');
+      svg.setAttribute('class', `ic ${element.getAttribute('class') || ''}`.trim());
+      svg.setAttribute('aria-hidden', 'true');
+      svg.setAttribute('focusable', 'false');
+      const use = document.createElementNS(SVG_NS, 'use');
+      use.setAttribute('href', `${spriteUrl}#${element.dataset.lucide}`);
+      svg.appendChild(use);
+      element.replaceWith(svg);
+    });
+  };
   const reducedMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   async function postJSON(url, body) {

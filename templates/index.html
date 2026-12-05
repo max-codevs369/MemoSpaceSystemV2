@@ -5,31 +5,31 @@
 {% set hour = now.hour %}
 {% set salam = 'Selamat pagi' if hour < 11 else ('Selamat siang' if hour < 15 else ('Selamat sore' if hour < 18 else 'Selamat malam')) %}
 
-{% set icon = 'sunrise' if hour < 11 else ('sun' if hour < 15 else ('sunset' if hour < 18 else 'moon-star')) %}
+{% set icon_name = 'sunrise' if hour < 11 else ('sun' if hour < 15 else ('sunset' if hour < 18 else 'moon-star')) %}
 <section class="ms-hero">
   <div class="ms-hero-text">
-    <p class="ms-eyebrow"><i data-lucide="calendar-days"></i> {{ today }}</p>
-    <h1 class="ms-title"><i data-lucide="{{ icon }}" class="ms-hero-icon"></i> {{ salam }}, <span class="ms-gradient-text">{{ current_user.name }}</span></h1>
-    <p class="ms-subtitle">Semua ide dan ceritamu tersimpan rapi di sini.</p>
+    <p class="ms-eyebrow">{{ icon(icon_name) }} {{ today }}</p>
+    <h1 class="ms-title">{{ salam }}, <span class="ms-name">{{ current_user.name }}</span></h1>
+    <p class="ms-subtitle">Mau nulis apa hari ini? Ide kecil pun layak dicatat.</p>
   </div>
   <ul class="ms-stats" aria-label="Ringkasan catatan">
-    <li class="ms-stat ms-stat-1"><i data-lucide="notebook-text"></i><strong>{{ stats.total }}</strong><span>Catatan</span></li>
-    <li class="ms-stat ms-stat-2"><i data-lucide="star"></i><strong>{{ stats.favorites }}</strong><span>Favorit</span></li>
-    <li class="ms-stat ms-stat-3"><i data-lucide="flame"></i><strong>{{ stats.week }}</strong><span>Minggu ini</span></li>
-    <li class="ms-stat ms-stat-4"><i data-lucide="tags"></i><strong>{{ stats.categories }}</strong><span>Kategori</span></li>
+    <li class="ms-stat"><strong>{{ stats.total }}</strong><span>catatan</span></li>
+    <li class="ms-stat"><strong>{{ stats.favorites }}</strong><span>favorit</span></li>
+    <li class="ms-stat"><strong>{{ stats.week }}</strong><span>minggu ini</span></li>
+    <li class="ms-stat"><strong>{{ stats.categories }}</strong><span>kategori</span></li>
   </ul>
 </section>
 
 <form id="filterForm" method="get" action="{{ url_for('notes.index') }}" autocomplete="off">
   <div class="ms-search-row">
     <div class="ms-search">
-      <i data-lucide="search"></i>
+      {{ icon('search') }}
       <input type="search" name="q" id="searchInput" value="{{ f.q }}" maxlength="200"
              placeholder="Cari judul atau isi catatan" aria-label="Cari catatan" enterkeyhint="search">
     </div>
     <button type="button" class="ms-filter-btn" data-bs-toggle="offcanvas" data-bs-target="#filterPanel"
             aria-controls="filterPanel" aria-label="Filter tanggal dan waktu">
-      <i data-lucide="sliders-horizontal"></i>
+      {{ icon('sliders-horizontal') }}
       {% if f.date_filter_count %}<span class="ms-badge-dot">{{ f.date_filter_count }}</span>{% endif %}
     </button>
   </div>
@@ -41,14 +41,14 @@
         <a class="ms-chip ms-hue-{{ c.id % 6 + 1 }} {{ 'active' if f.category_id == c.id }}" href="#" data-category="{{ c.id }}"><span class="ms-dot" aria-hidden="true"></span>{{ c.name }}</a>
       {% endfor %}
       <button type="button" class="ms-chip ms-chip-add" data-bs-toggle="modal" data-bs-target="#categoryModal">
-        <i data-lucide="tag"></i> Kelola
+        {{ icon('tag') }} Kelola
       </button>
     </div>
 
     <div class="ms-toolbar-end">
       <input type="hidden" name="category" id="categoryInput" value="{{ f.category_id or '' }}">
       <input type="checkbox" class="btn-check" id="favToggle" name="fav" value="1" {{ 'checked' if f.favorite }}>
-      <label class="ms-chip ms-chip-fav" for="favToggle"><i data-lucide="star"></i> Favorit</label>
+      <label class="ms-chip ms-chip-fav" for="favToggle">{{ icon('star') }} Favorit</label>
       <select class="form-select ms-select" name="sort" id="sortSelect" aria-label="Urutkan catatan">
         {% for key, label in sorts.items() %}
           <option value="{{ key }}" {{ 'selected' if f.sort == key }}>{{ label }}</option>
@@ -107,7 +107,7 @@
   {% include "_notes_results.html" %}
 </div>
 
-<a href="{{ url_for('notes.create') }}" class="ms-fab" aria-label="Buat catatan baru"><i data-lucide="plus"></i></a>
+<a href="{{ url_for('notes.create') }}" class="ms-fab" aria-label="Buat catatan baru">{{ icon('plus') }}</a>
 {% endblock %}
 
 {% block modals %}
@@ -133,7 +133,7 @@
                 <span class="ms-hue-{{ c.id % 6 + 1 }}"><span class="ms-dot" aria-hidden="true"></span> {{ c.name }}</span>
                 <form method="post" action="{{ url_for('categories.delete', category_id=c.id) }}" data-confirm="Hapus kategori “{{ c.name }}”? Catatan di dalamnya tetap aman.">
                   <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
-                  <button class="ms-icon-btn ms-icon-btn-danger" type="submit" aria-label="Hapus kategori {{ c.name }}"><i data-lucide="x"></i></button>
+                  <button class="ms-icon-btn ms-icon-btn-danger" type="submit" aria-label="Hapus kategori {{ c.name }}">{{ icon('x') }}</button>
                 </form>
               </li>
             {% endfor %}

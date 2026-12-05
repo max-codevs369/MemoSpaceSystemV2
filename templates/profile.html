@@ -22,7 +22,7 @@
       </div>
       <div class="mb-3">
         <label class="form-label small text-muted" for="pBirth">Tanggal lahir <span class="opacity-75">(opsional)</span></label>
-        <input id="pBirth" type="date" name="birth_date" max="{{ now.date() }}" class="form-control ms-input {{ 'is-invalid' if errors.birth_date }}" value="{{ request.form.get('birth_date', current_user.birth_date or '') }}">
+        <input id="pBirth" type="date" data-placeholder="Belum diisi" name="birth_date" max="{{ now.date() }}" class="form-control ms-input {{ 'is-invalid' if errors.birth_date }}" value="{{ request.form.get('birth_date', current_user.birth_date or '') }}">
         <div class="ms-field-error">{{ errors.birth_date or '' }}</div>
       </div>
       <button class="btn btn-ms" type="submit">Simpan profil</button>

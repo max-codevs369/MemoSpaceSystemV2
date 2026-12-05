@@ -90,6 +90,7 @@
     renderIcons();
     $$('[data-flash]').forEach((element) => new bootstrap.Toast(element, { delay: 4000 }).show());
     initTheme();
+    initDateFields();
     initConfirmForms();
     initCopyButtons();
     initDeleteModal();
@@ -98,6 +99,34 @@
     initNoteForm();
     initOnboarding();
   });
+
+  function syncDateField(input) {
+    const wrap = input.closest('.ms-datefield');
+    if (wrap) wrap.classList.toggle('is-empty', !input.value);
+  }
+
+  function syncDateFields(root = document) {
+    $$('.ms-datefield input', root).forEach(syncDateField);
+  }
+
+  function initDateFields() {
+    $$('input[type="date"], input[type="time"]').forEach((input) => {
+      if (input.closest('.ms-datefield')) return;
+      const wrap = document.createElement('span');
+      wrap.className = 'ms-datefield';
+      const hint = document.createElement('span');
+      hint.className = 'ms-date-ph';
+      hint.setAttribute('aria-hidden', 'true');
+      const isTime = input.type === 'time';
+      hint.innerHTML = `<i data-lucide="${isTime ? 'clock' : 'calendar-days'}"></i><span></span>`;
+      hint.querySelector('span').textContent = input.dataset.placeholder || (isTime ? 'Pilih jam' : 'Pilih tanggal');
+      input.parentNode.insertBefore(wrap, input);
+      wrap.append(input, hint);
+      renderIcons(wrap);
+      ['input', 'change', 'blur'].forEach((name) => input.addEventListener(name, () => syncDateField(input)));
+      syncDateField(input);
+    });
+  }
 
   function initTheme() {
     if (!window.MemoTheme) return;
@@ -294,7 +323,55 @@
 
     function clearDateFields() {
       dateFields.forEach((name) => { form.elements[name].value = ''; });
+      syncDateFields(form);
+      $$('.ms-quick-btn', form).forEach((button) => button.classList.toggle('active', false));
     }
+
+    const iso = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+
+    $$('[data-quick-date]', form).forEach((button) => {
+      button.addEventListener('click', () => {
+        const today = new Date();
+        const kind = button.dataset.quickDate;
+        if (kind === 'today' || kind === 'yesterday') {
+          const day = new Date(today);
+          if (kind === 'yesterday') day.setDate(day.getDate() - 1);
+          modeSingle.checked = true;
+          form.elements.date.value = iso(day);
+          form.elements.start.value = '';
+          form.elements.end.value = '';
+        } else {
+          const start = kind === 'week'
+            ? new Date(today.getFullYear(), today.getMonth(), today.getDate() - 6)
+            : new Date(today.getFullYear(), today.getMonth(), 1);
+          $('#modeRange').checked = true;
+          form.elements.date.value = '';
+          form.elements.start.value = iso(start);
+          form.elements.end.value = iso(today);
+        }
+        $$('[data-quick-date]', form).forEach((item) => item.classList.toggle('active', item === button));
+        syncDateFields(form);
+        refresh();
+      });
+    });
+
+    $$('[data-quick-time]', form).forEach((button) => {
+      button.addEventListener('click', () => {
+        const [from, to] = button.dataset.quickTime.split('-');
+        form.elements.time_from.value = from;
+        form.elements.time_to.value = to;
+        $$('[data-quick-time]', form).forEach((item) => item.classList.toggle('active', item === button));
+        syncDateFields(form);
+        refresh();
+      });
+    });
+
+    ['date', 'start', 'end'].forEach((name) => form.elements[name].addEventListener('change', () => {
+      $$('[data-quick-date]', form).forEach((item) => item.classList.toggle('active', false));
+    }));
+    ['time_from', 'time_to'].forEach((name) => form.elements[name].addEventListener('change', () => {
+      $$('[data-quick-time]', form).forEach((item) => item.classList.toggle('active', false));
+    }));
 
     function clearAll() {
       search.value = '';

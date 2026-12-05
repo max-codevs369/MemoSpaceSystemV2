@@ -64,6 +64,13 @@
     </div>
     <div class="offcanvas-body">
       {% set mode = 'range' if (f.start or f.end) and not f.date else 'single' %}
+      <p class="ms-quick-label">Pilih cepat</p>
+      <div class="ms-quick" role="group" aria-label="Pilihan tanggal cepat">
+        <button type="button" class="ms-quick-btn" data-quick-date="today">Hari ini</button>
+        <button type="button" class="ms-quick-btn" data-quick-date="yesterday">Kemarin</button>
+        <button type="button" class="ms-quick-btn" data-quick-date="week">7 hari terakhir</button>
+        <button type="button" class="ms-quick-btn" data-quick-date="month">Bulan ini</button>
+      </div>
       <div class="ms-segment mb-3">
         <input type="radio" class="btn-check" name="date_mode" id="modeSingle" value="single" {{ 'checked' if mode == 'single' }}>
         <label for="modeSingle">Tanggal tertentu</label>
@@ -73,26 +80,34 @@
 
       <div id="groupSingle" class="mb-3">
         <label class="form-label" for="fDate">Tanggal</label>
-        <input type="date" class="form-control ms-input" id="fDate" name="date" value="{{ f.date or '' }}">
+        <input type="date" class="form-control ms-input" id="fDate" name="date" data-placeholder="Pilih tanggal" value="{{ f.date or '' }}">
       </div>
       <div id="groupRange" class="row g-2 mb-3">
         <div class="col-6">
           <label class="form-label" for="fStart">Mulai</label>
-          <input type="date" class="form-control ms-input" id="fStart" name="start" value="{{ f.start or '' }}">
+          <input type="date" class="form-control ms-input" id="fStart" name="start" data-placeholder="Dari" value="{{ f.start or '' }}">
         </div>
         <div class="col-6">
           <label class="form-label" for="fEnd">Selesai</label>
-          <input type="date" class="form-control ms-input" id="fEnd" name="end" value="{{ f.end or '' }}">
+          <input type="date" class="form-control ms-input" id="fEnd" name="end" data-placeholder="Sampai" value="{{ f.end or '' }}">
         </div>
       </div>
 
       <div class="row g-2">
-        <div class="col-12"><span class="form-label d-block mb-0">Jam dibuat (opsional)</span></div>
-        <div class="col-6">
-          <input type="time" class="form-control ms-input" id="fTimeFrom" name="time_from" value="{{ f.time_from }}" aria-label="Dari jam">
+        <div class="col-12">
+          <span class="form-label d-block mb-2">Jam dibuat (opsional)</span>
+          <div class="ms-quick mb-1" role="group" aria-label="Pilihan jam cepat">
+            <button type="button" class="ms-quick-btn" data-quick-time="05:00-10:59">{{ icon('sunrise') }} Pagi</button>
+            <button type="button" class="ms-quick-btn" data-quick-time="11:00-14:59">{{ icon('sun') }} Siang</button>
+            <button type="button" class="ms-quick-btn" data-quick-time="15:00-17:59">{{ icon('sunset') }} Sore</button>
+            <button type="button" class="ms-quick-btn" data-quick-time="18:00-04:59">{{ icon('moon-star') }} Malam</button>
+          </div>
         </div>
         <div class="col-6">
-          <input type="time" class="form-control ms-input" id="fTimeTo" name="time_to" value="{{ f.time_to }}" aria-label="Sampai jam">
+          <input type="time" class="form-control ms-input" id="fTimeFrom" name="time_from" data-placeholder="Dari jam" value="{{ f.time_from }}" aria-label="Dari jam">
+        </div>
+        <div class="col-6">
+          <input type="time" class="form-control ms-input" id="fTimeTo" name="time_to" data-placeholder="Sampai jam" value="{{ f.time_to }}" aria-label="Sampai jam">
         </div>
       </div>
     </div>

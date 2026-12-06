@@ -1,6 +1,6 @@
 from functools import wraps
 
-from flask import jsonify, redirect, request, url_for
+from flask import jsonify, redirect, render_template, request, url_for
 
 from services import identity_service
 
@@ -12,6 +12,9 @@ def identity_required(view):
         if user is None:
             if request.is_json or request.headers.get("X-Requested-With") == "fetch":
                 return jsonify(error="Sesi tidak ditemukan. Muat ulang halaman."), 401
+            if request.method == "GET" and request.endpoint == "notes.index":
+                identity_service.get_onboarding_nonce()
+                return render_template("onboarding.html")
             return redirect(url_for("onboarding.start"))
         return view(user, *args, **kwargs)
     return wrapped

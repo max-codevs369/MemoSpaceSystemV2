@@ -44,7 +44,7 @@ def add_note(client, title="Judul", content="Isi", **extra):
 
 def test_new_visitor_is_sent_to_onboarding(client):
     res = client.get("/")
-    assert res.status_code == 302 and res.headers["Location"].endswith("/onboarding")
+    assert res.status_code == 200 and 'id="onboarding"' in res.get_data(as_text=True)
 
 
 def test_onboarding_page_has_all_frames_and_no_login_fields(client):
@@ -111,7 +111,7 @@ def test_existing_user_skips_onboarding(client):
 def test_revoked_token_loses_access(client):
     onboard(client)
     IdentityToken.query.delete(); db.session.commit()
-    assert client.get("/").status_code == 302
+    assert 'id="onboarding"' in client.get("/").get_data(as_text=True)
 
 
 def test_recovery_code_restores_access_on_new_browser(app, client):
@@ -295,7 +295,7 @@ def test_forged_cookie_is_rejected(app):
     with attacker.session_transaction() as s:
         s["uid"] = user.anonymous_id
         s["tok"] = "tebakan"
-    assert attacker.get("/").status_code == 302
+    assert 'id="onboarding"' in attacker.get("/").get_data(as_text=True)
 
 
 def seed(client):
@@ -441,7 +441,7 @@ def test_delete_account_removes_everything(client):
     assert AnonymousUser.query.count() == 1
     post(client, "/profile/delete", {"confirm": "hapus"}, page="/profile")
     assert AnonymousUser.query.count() == 0 and Note.query.count() == 0 and Category.query.count() == 0
-    assert client.get("/").status_code == 302
+    assert 'id="onboarding"' in client.get("/").get_data(as_text=True)
 
 
 def test_security_headers_and_error_pages(client):

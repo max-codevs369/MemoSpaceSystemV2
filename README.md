@@ -102,3 +102,7 @@ tests/      test_memospace.py
 - Pembatas percobaan kode pemulihan bersifat in-memory per proses; untuk produksi multi-worker gunakan
   rate limiting di reverse proxy atau Redis.
 - Tampilan memuat Bootstrap, Lucide, dan font Inter dari CDN — butuh koneksi internet.
+
+## Lisensi
+
+Kode ini dirilis dengan [Lisensi MIT](LICENSE). Kamu bebas memakai, mengubah, dan membagikannya, asal pemberitahuan hak cipta di file `LICENSE` tetap disertakan.
